@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin Sulejmanpasic website draft</title>
+<meta name="claude:search" content="A draft academic homepage for a theoretical physicist, with research themes, selected publications, talks and lecture notes, software, students and contact details. White page with a lattice field picture of a compact scalar with a vortex and antivortex, set in a bookish serif with carmine and prussian blue accents. Similar to a faculty or researcher personal website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#545b68,#9aa3b2);--rule:light-dark(#e3e6ec,#252b36);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--soft:light-dark(#f4f6f9,#151a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--rule)}
+.alt{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Literata,Georgia,serif;font-size:19px;font-weight:600;margin-right:auto}
+nav .scroll{display:flex;gap:4px;overflow-x:auto}
+nav .scroll a{color:var(--ink);text-decoration:none;padding:10px 10px;font-size:15px;border-radius:6px;white-space:nowrap}
+nav .scroll a:hover{background:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5vw,52px)}
+.role{font-size:18px;margin:16px 0 20px;color:var(--mute)}
+.role strong{color:var(--ink);font-weight:500}
+.lede{font-size:17.5px;max-width:34em}
+.quote{margin:24px 0 0;padding-left:16px;border-left:3px solid var(--red);font-family:Literata,Georgia,serif;font-style:italic;color:var(--mute)}
+.quote cite{font-style:normal;font-size:14px;display:block;margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .btn.p{color:#0f1217}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{color:#0f1217}}
+figure{margin:0}
+#lat{width:100%;max-width:560px;aspect-ratio:1;display:block;margin-inline:auto}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:24px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
+.themes h3{font-size:20px;margin-bottom:6px}
+.themes p{margin:0;color:var(--mute)}
+.pubs{list-style:none;padding:0;margin:0}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.pubs .y{font-family:Literata,Georgia,serif;font-size:20px;color:var(--red)}
+.pubs .t{font-family:Literata,Georgia,serif;font-size:18px;line-height:1.3}
+.pubs .a{color:var(--mute);font-size:15px}
+.more{margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.list small{display:block;color:var(--mute);font-size:14px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px;border-radius:12px;background:var(--bg);border:1px solid var(--rule)}
+.sw h3{font-size:22px}
+.sw p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:600px){.sw{grid-template-columns:1fr}}
+.people{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:0}
+.people li{padding:10px 16px;border-radius:999px;background:var(--soft);font-weight:500}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+.contact h3{font-size:15px;font-family:Inter,system-ui,sans-serif;font-weight:600;color:var(--mute);margin-bottom:6px}
+.contact p{margin:0}
+.news{background:#0b4f8a;color:#fff;padding-block:18px;font-size:16.5px}.news strong{margin-right:10px;font-family:Literata,Georgia,serif;font-size:18px}.news a{color:#fff}
+footer{padding-block:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+.draft{font-size:13.5px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{order:-1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Tin Sulejmanpasic</b>
+<div class="scroll"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks &amp; notes</a><a href="#software">Software</a><a href="#group">Group</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="wrap hero">
+<div>
+<h1>Tin Sulejmanpasic</h1>
+<p class="role"><strong>Professor</strong><br>Department of Mathematical Sciences, Durham University</p>
+<p class="lede">I am a theoretical physicist working on the low-energy behaviour of quantum field theories: how confinement, anomalies and emergent phenomena arise when perturbation theory fails, and how lattice formulations can make these questions sharp.</p>
+<blockquote class="quote">Physics doesn't have to be rigorous. It only has to be correct.<cite>N. Seiberg</cite></blockquote>
+<div class="links">
+<a class="btn p" href="https://inspirehep.net/authors/1274666">Publications on INSPIRE</a>
+<a class="btn" href="https://www.durham.ac.uk/staff/tin-sulejmanpasic">Durham profile</a>
+<a class="btn" href="#contact">Contact</a>
+</div>
+</div>
+<figure>
+<svg id="lat" viewBox="0 0 440 440" role="img" aria-label="Modified Villain compact scalar on a square lattice with a vortex and an antivortex"></svg>
+<figcaption>Modified Villain compact scalar in 2d: φ minimises Σ(dφ + 2πn)² with dn = ±1 on two plaquettes. Red links carry n = 1.</figcaption>
+</figure>
+</header>
+
+<section class="news"><div class="wrap"><strong>News</strong> I have been awarded an ERC Consolidator Grant, starting October 2027. Prospective PhD students and postdocs interested in joining are welcome to <a href="#contact">get in touch</a>.</div></section>
+
+<section id="research" class="band alt"><div class="wrap">
+<h2>Research</h2>
+<div class="themes">
+<div><h3>Anomalies and symmetries</h3><p>'t Hooft anomaly matching, generalised and higher-form symmetries, and what they force on the phases of gauge theories.</p></div>
+<div><h3>Confinement</h3><p>Centre vortices, magnetic monopoles and the phases of theories with Z<sub>N</sub> 1-form symmetry, in QCD and its cousins.</p></div>
+<div><h3>Lattice field theory</h3><p>Modified Villain formulations, self-dual U(1) theories, lattice Chern–Simons theory and numerical studies of emergent photons.</p></div>
+<div><h3>Quantum magnets</h3><p>Spin chains and spin systems as infrared mirrors of gauge theories, from compactified QCD to CPT anomaly matching.</p></div>
+<div><h3>Resurgence and semiclassics</h3><p>Instantons, complex saddles and the resurgent structure of perturbation theory in quantum mechanics and QFT.</p></div>
+<div><h3>Strings, walls and dualities</h3><p>Domain walls, confining strings and the dualities that relate seemingly different theories.</p></div>
+</div>
+</div></section>
+
+<section id="publications" class="band"><div class="wrap">
+<h2>Selected recent publications</h2>
+<ol class="pubs" id="pubs"></ol>
+<p class="more">Full list on <a href="https://inspirehep.net/authors/1274666">INSPIRE</a> and the <a href="https://www.durham.ac.uk/staff/tin-sulejmanpasic">Durham research portal</a>.</p>
+</div></section>
+
+<section id="talks" class="band alt"><div class="wrap two">
+<div>
+<h2>Talks &amp; notes</h2>
+<ul class="list">
+<li>Complex saddles<small>Notes based on talks at Stony Brook, the Simons Center, Graz, Ljubljana, ICTP Trieste, Heidelberg and Frankfurt, 2015</small></li>
+<li>Resurgence 2016, Lisbon<small>Slides</small></li>
+<li>Continuous Advances in QCD 2016<small>Slides</small></li>
+</ul>
+</div>
+<div>
+<h2>Teaching</h2>
+<ul class="list">
+<li>Quantum mechanical tunnelling<small>Lecture notes, with a movie of evolution in a double-well potential</small></li>
+<li>Quantum mechanics problem sets 1–6<small>Pöschl–Teller potential, spin and Pauli matrices, angular momentum, spherical wells, identical particles</small></li>
+</ul>
+</div>
+</div></section>
+
+<section id="software" class="band"><div class="wrap">
+<h2>Software</h2>
+<div class="sw">
+<div><h3>BenderWu</h3><p>A Mathematica package for high-order perturbation theory in one-dimensional quantum mechanics, useful for studying resurgence. Written with Mithat Ünsal.</p></div>
+<div class="links" style="margin:0"><a class="btn p" href="https://drive.google.com/open?id=0B35rZ2GuqY_VNkdxbXdxcExlZms">Download</a><a class="btn" href="https://arxiv.org/abs/1608.08256">Paper</a></div>
+</div>
+</div></section>
+
+<section id="group" class="band alt"><div class="wrap">
+<h2>Group</h2>
+<ul class="people"><li>David Lanners</li><li>Emily Richards</li></ul>
+<p class="draft">Prospective PhD students and postdocs are welcome to get in touch.</p>
+</div></section>
+
+<section id="contact" class="band"><div class="wrap">
+<h2>Contact</h2>
+<div class="contact">
+<div><h3>Email</h3><p>tin.sulejmanpasic<br>@durham.ac.uk</p></div>
+<div><h3>Address</h3><p>Department of Mathematical Sciences<br>Durham University, Lower Mountjoy<br>Stockton Road, Durham DH1 3LE, UK</p></div>
+<div><h3>Elsewhere</h3><p><a href="https://inspirehep.net/authors/1274666">INSPIRE</a> · <a href="https://www.durham.ac.uk/staff/tin-sulejmanpasic">Durham</a></p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Draft redesign, December 2026. Content taken from the current site and the Durham staff profile.</div></footer>
+
+<script>
+{
+const pubs=[
+[2025,"Emergent photons and confinement: a numerical study on Z<sub>N</sub> lattice gauge theory","with Giansiracusa and Lanners · Phys. Rev. Lett. 135, 221901"],
+[2025,"Phases of theories with Z<sub>N</sub> 1-form symmetry, and the roles of center vortices and magnetic monopoles","with Nguyen and Ünsal · Phys. Rev. Lett. 134, 141902"],
+[2024,"Canonical quantization of lattice Chern–Simons theory","with Jacobson · JHEP 11 (2024) 087"],
+[2023,"Remarks on QCD<sub>4</sub> with fundamental and adjoint matter","with Anber and Lohitsiri · JHEP 12 (2023) 063"],
+[2023,"Modified Villain formulation of Abelian Chern–Simons theory","with Jacobson · Phys. Rev. D 107, 125017"],
+[2023,"Lattice quantum Villain Hamiltonians: compact scalars, U(1) gauge theories, fracton models and quantum Ising model dualities","with Fazza · JHEP 05 (2023) 017"]];
+document.getElementById('pubs').innerHTML=pubs.map(([y,t,a])=>`<li><span class="y">${y}</span><div><div class="t">${t}</div><div class="a">${a}</div></div></li>`).join('');
+
+const s=document.getElementById('lat'),N=13,P=2*Math.PI,id=(i,j)=>i+N*j,D=34,O=16;
+const links=[];
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ if(i<N-1)links.push([id(i,j),id(i+1,j),0]);
+ if(j<N-1)links.push([id(i,j),id(i,j+1),(j==6&&i>=4&&i<=8)?1:0]);
+}
+const nb=Array.from({length:N*N},()=>[]);
+for(const[a,b,n]of links){nb[a].push([b,P*n]);nb[b].push([a,-P*n]);}
+const f=new Float64Array(N*N);
+for(let it=0;it<3000;it++)for(let k=0;k<N*N;k++){let m=0;for(const[o,sh]of nb[k])m+=f[o]+sh;f[k]+=1.8*(m/nb[k].length-f[k]);}
+const X=k=>O+D*(k%N),Y=k=>O+D*Math.floor(k/N);
+const ln=links.map(([a,b,n])=>`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="${n?'var(--red)':'var(--rule)'}" stroke-width="${n?4:1.2}" stroke-linecap="round"/>`).join('');
+let ar='';
+for(let k=0;k<N*N;k++){const c=Math.cos(f[k]),si=Math.sin(f[k]),L=11,x=X(k),y=Y(k);
+ ar+=`<line x1="${x-L*c}" y1="${y-L*si}" x2="${x+L*c}" y2="${y+L*si}" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x+L*c}" cy="${y+L*si}" r="3.3" fill="var(--blue)"/>`;}
+const pl=(i,j,sg,t)=>{const x=O+D*(i+.5),y=O+D*(j+.5);return `<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">${sg}</text><text x="${x}" y="${y-22}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="6">${t}</text>`};
+s.innerHTML=`<g>${ln}</g><g>${ar}</g><g font-family="Inter,sans-serif">${pl(3,6,'+','dn = +1')}${pl(8,6,'−','dn = −1')}<text x="${O+D*6.5}" y="${O+D*7.75}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--red)" paint-order="stroke" stroke="var(--bg)" stroke-width="6">n = 1</text></g>`;
+}
+</script>
+</body>
+</html>
